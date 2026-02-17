@@ -143,13 +143,13 @@ Every migrated file MUST include a header comment with the original source locat
 
 ```python
 """
-Bug Service Layer
+Product Service Layer
 
-Business logic for Bug REST API operations.
+Business logic for Product REST API operations.
 
 Migrated from:
-    - bugzilla/Bugzilla/WebService/Bug.pm (lines 1-2500)
-    - bugzilla/Bugzilla/Bug.pm (lines 1-4000)
+    - bugzilla/Bugzilla/WebService/Product.pm (lines 1-800)
+    - bugzilla/Bugzilla/Product.pm (lines 1-1200)
 """
 ```
 
@@ -157,13 +157,13 @@ Migrated from:
 Each class MUST reference the original Perl package or class:
 
 ```python
-class Bug(BaseModel):
+class Product(BaseModel):
     """
-    Bug data model.
+    Product data model.
 
-    Migrated from: bugzilla/Bugzilla/Bug.pm
-    Original package: Bugzilla::Bug (line 50)
-    Database table: bugs
+    Migrated from: bugzilla/Bugzilla/Product.pm
+    Original package: Bugzilla::Product (line 50)
+    Database table: products
     """
 ```
 
@@ -171,18 +171,18 @@ class Bug(BaseModel):
 Methods that correspond to Bugzilla subroutines MUST include source references:
 
 ```python
-async def create_bug(self, bug_data: BugCreate) -> int:
+async def create_product(self, product_data: ProductCreate) -> int:
     """
-    Create a new bug.
+    Create a new product.
 
-    Migrated from: bugzilla/Bugzilla/WebService/Bug.pm
-    Original sub: create (lines 250-450)
+    Migrated from: bugzilla/Bugzilla/WebService/Product.pm
+    Original sub: create (lines 150-250)
 
     Args:
-        bug_data: Bug creation data
+        product_data: Product creation data
 
     Returns:
-        Created bug ID
+        Created product ID
     """
 ```
 
@@ -190,34 +190,34 @@ async def create_bug(self, bug_data: BugCreate) -> int:
 For Pydantic models, document field origins in the Field description or comments:
 
 ```python
-class Bug(BaseModel):
-    # Migrated from: bugzilla/Bugzilla/Bug.pm line 150
-    # DB column: bugs.bug_id
-    id: int = Field(..., description="Bug ID (bugs.bug_id)")
+class Product(BaseModel):
+    # Migrated from: bugzilla/Bugzilla/Product.pm line 80
+    # DB column: products.id
+    id: int = Field(..., description="Product ID (products.id)")
 
-    # Migrated from: bugzilla/Bugzilla/Bug.pm line 155
-    # DB column: bugs.short_desc
-    summary: str = Field(..., description="Bug summary (bugs.short_desc)")
+    # Migrated from: bugzilla/Bugzilla/Product.pm line 85
+    # DB column: products.name
+    name: str = Field(..., description="Product name (products.name)")
 
-    # Migrated from: bugzilla/Bugzilla/Bug.pm line 160
-    # Maps to: Bugzilla::Status
-    status: BugStatus = Field(..., description="Bug status")
+    # Migrated from: bugzilla/Bugzilla/Product.pm line 90
+    # DB column: products.description
+    description: str = Field(..., description="Product description")
 ```
 
 #### Route/Endpoint Level
 Route handlers MUST reference the original REST resource definition:
 
 ```python
-@router.get("/{bug_id}", response_model=BugGetResponse)
-async def get_bug(bug_id: int) -> BugGetResponse:
+@router.get("/{product_id}", response_model=ProductGetResponse)
+async def get_product(product_id: int) -> ProductGetResponse:
     """
-    Get bug details by ID.
+    Get product details by ID.
 
     Migrated from:
-        - REST: bugzilla/Bugzilla/WebService/Server/REST/Resources/Bug.pm (line 45)
-        - Handler: bugzilla/Bugzilla/WebService/Bug.pm::get (lines 100-200)
+        - REST: bugzilla/Bugzilla/WebService/Server/REST/Resources/Product.pm (line 30)
+        - Handler: bugzilla/Bugzilla/WebService/Product.pm::get (lines 80-150)
 
-    Original endpoint: GET /rest/bug/{id}
+    Original endpoint: GET /rest/product/{id}
     """
 ```
 
@@ -225,18 +225,17 @@ async def get_bug(bug_id: int) -> BugGetResponse:
 Enums and constants MUST reference their source:
 
 ```python
-class BugStatus(str, Enum):
+class UserGroup(str, Enum):
     """
-    Bug status values.
+    User group values.
 
-    Migrated from: bugzilla/Bugzilla/Status.pm (lines 30-50)
-    Original: @Bugzilla::Status::OPEN_STATUSES, @Bugzilla::Status::CLOSED_STATUSES
+    Migrated from: bugzilla/Bugzilla/Group.pm (lines 40-80)
+    Original: Bugzilla::Group constants
     """
-    NEW = "NEW"
-    ASSIGNED = "ASSIGNED"
-    RESOLVED = "RESOLVED"
-    VERIFIED = "VERIFIED"
-    CLOSED = "CLOSED"
+    ADMIN = "admin"
+    EDITBUGS = "editbugs"
+    CANCONFIRM = "canconfirm"
+    EDITCOMPONENTS = "editcomponents"
 ```
 
 ### Source Reference Format

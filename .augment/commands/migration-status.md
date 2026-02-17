@@ -54,9 +54,9 @@ Displays comprehensive information about the Bugzilla to FastAPI migration progr
 
 ```
 ✅ Completed (5)
-├── bug-creation (2024-02-15)
-│   ├── Spec: docs/migrations/bug-creation-spec.md
-│   ├── Code: fastapi-demo/app/routes/bugs.py
+├── product-management (2024-02-15)
+│   ├── Spec: docs/migrations/product-management-spec.md
+│   ├── Code: fastapi-demo/app/routes/products.py
 │   └── Tests: ✅ 15/15 passing
 ├── user-authentication (2024-02-14)
 │   ├── Spec: docs/migrations/user-auth-spec.md
@@ -69,7 +69,7 @@ Displays comprehensive information about the Bugzilla to FastAPI migration progr
 
 ```
 🔄 In Progress (3)
-├── search-bugs (Started: 2024-02-16)
+├── search-api (Started: 2024-02-16)
 │   ├── Phase: Implementation
 │   ├── Spec: ✅ Complete
 │   ├── Code: 🔄 60% complete
@@ -87,7 +87,7 @@ Displays comprehensive information about the Bugzilla to FastAPI migration progr
 📋 Planned (17)
 High Priority:
 ├── comment-management
-├── bug-updates
+├── component-management
 └── advanced-search
 
 Medium Priority:
@@ -116,18 +116,18 @@ Category Breakdown:
 
 ```
 Recent Activity (Last 7 days):
-├── 2024-02-16: Started search-bugs migration
-├── 2024-02-15: Completed bug-creation migration
+├── 2024-02-16: Started search-api migration
+├── 2024-02-15: Completed product-management migration
 ├── 2024-02-15: Started attachment-upload migration
 ├── 2024-02-14: Completed user-authentication migration
-└── 2024-02-13: Started bug-creation migration
+└── 2024-02-13: Started product-management migration
 ```
 
 ### 7. Recommendations
 
 ```
 📌 Recommendations:
-1. Complete search-bugs migration (60% done)
+1. Complete search-api migration (60% done)
 2. Resolve file storage decision for attachment-upload
 3. Start comment-management (high priority, no blockers)
 4. Review and update migration tracking document
