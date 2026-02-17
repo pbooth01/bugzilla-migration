@@ -1,10 +1,15 @@
 """
 FastAPI Demo Application
 A modern API application demonstrating migration from Bugzilla
+
+Migrated from:
+    - bugzilla/Bugzilla/WebService/Server/REST.pm
 """
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+
+from app.routes.bug import router as bug_router
 
 
 class HealthResponse(BaseModel):
@@ -58,3 +63,8 @@ async def root() -> RootResponse:
 async def health_check() -> HealthResponse:
     """Health check endpoint with Pydantic response model"""
     return HealthResponse(status="healthy")
+
+
+# Include bug routes
+# Migrated from: bugzilla/Bugzilla/WebService/Server/REST/Resources/Bug.pm
+app.include_router(bug_router)
