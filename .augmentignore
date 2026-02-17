@@ -1,4 +1,0 @@
-# Do NOT ignore bugzilla/ - we need it indexed for migration reference
-# The bugzilla/ directory contains the Perl source code we're migrating from
-!bugzilla/
-
