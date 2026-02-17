@@ -16,7 +16,7 @@ When given a Bugzilla feature to migrate, the agent will:
 
 1. **Locate Source Code**
    - Search the Bugzilla codebase for the specified feature
-   - Identify relevant Perl modules (e.g., `Bugzilla::Bug`, `Bugzilla::WebService::Bug`)
+   - Identify relevant Perl modules (e.g., `Bugzilla::<Feature>`, `Bugzilla::WebService::<Feature>`)
    - Find CGI scripts, REST API endpoints, or core modules
    - Map dependencies and related components
 
@@ -122,14 +122,14 @@ Implement the migration following the spec:
 ## Examples
 
 ```bash
-# Migrate bug creation feature
-/migrate bug-creation
+# Migrate a feature (e.g., product management)
+/migrate product
 
-# Create spec only for user authentication
-/migrate user-authentication --spec-only
+# Create spec only for a feature
+/migrate user --spec-only
 
-# Migrate search with database models
-/migrate search-bugs --with-db
+# Migrate with database models
+/migrate classification --with-db
 ```
 
 ## Output Files
