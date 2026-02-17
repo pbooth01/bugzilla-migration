@@ -28,7 +28,7 @@ When given a Bugzilla feature to migrate, the agent will:
    - Identify authentication/authorization requirements
    - Extract business logic from presentation layer
 
-3. **Document Findings**
+3. **Document Findings (Very Important)**
    - Create detailed analysis in `docs/migrations/<feature-name>-analysis.md`
    - List all Perl modules involved
    - Document API contracts
