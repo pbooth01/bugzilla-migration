@@ -1,16 +1,10 @@
 """
 FastAPI Demo Application
 A modern API application demonstrating migration from Bugzilla
-
-Migrated from:
-    - bugzilla/Bugzilla/WebService/*.pm
-    - bugzilla/Bugzilla/WebService/Server/REST/Resources/*.pm
 """
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
-
-from app.routes.bugs import router as bugs_router
 
 
 class HealthResponse(BaseModel):
@@ -48,10 +42,6 @@ app = FastAPI(
     description="Modern API application for Bugzilla migration demo",
     version="0.1.0"
 )
-
-# Include routers
-# Migrated from: bugzilla/Bugzilla/WebService/Server/REST/Resources/Bug.pm
-app.include_router(bugs_router)
 
 
 @app.get("/", response_model=RootResponse)
